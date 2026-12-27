@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Request for Mansi</title>
+<meta name="description" content="A very official request. Sound on 🔊">
+<meta property="og:title" content="Mansi, a very important request 🥺">
+<meta property="og:description" content="Tap to open. Sound on 🔊">
+<meta name="theme-color" content="#140a2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥺</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@700&family=Fredoka:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root { --gold: #ffd166; --pink: #ff4d8d; --cream: #fff6e9; --lilac: #cdb8ff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background: radial-gradient(ellipse at 50% 115%, #6a2c8f 0%, #2c1560 42%, #140a2e 78%);
+    background-color: #140a2e;
+    color: var(--cream);
+    font-family: 'Fredoka', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+  }
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; opacity: .75;
+    background-image:
+      radial-gradient(1.5px 1.5px at 23px 41px, #fff, transparent),
+      radial-gradient(1px 1px at 120px 80px, #fff, transparent),
+      radial-gradient(2px 2px at 200px 20px, #ffe9b0, transparent),
+      radial-gradient(1px 1px at 60px 160px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 170px 190px, #d9cfff, transparent),
+      radial-gradient(1px 1px at 240px 130px, #fff, transparent);
+    background-size: 260px 230px;
+    animation: twinkle 3.5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { to { opacity: .35; } }
+  .skyline { position: fixed; left: 0; right: 0; bottom: 0; height: 24vh; pointer-events: none; }
+  .skyline svg { width: 100%; height: 100%; display: block; }
+
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; touch-action: none; }
+
+  #intro {
+    position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px;
+    transition: opacity .6s, transform .6s;
+  }
+  #intro.gone { opacity: 0; transform: scale(.92); pointer-events: none; }
+  .card {
+    width: 100%; max-width: 460px; text-align: center;
+    padding: 40px 28px 32px; border-radius: 28px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .16);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  }
+  .eyebrow { letter-spacing: .18em; text-transform: uppercase; font-size: 12px; font-weight: 500; color: var(--lilac); }
+  h1 {
+    font-family: 'Pacifico', cursive; font-weight: 400;
+    font-size: clamp(40px, 11vw, 60px); line-height: 1.3; margin: 10px 0 6px;
+    background: linear-gradient(90deg, #ffd166, #ff8fab, #ffd166);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lede { font-size: 20px; line-height: 1.45; margin-bottom: 30px; color: #f3e9ff; }
+  .lede b { color: var(--gold); font-weight: 700; }
+  .big-btn {
+    --k: 1;
+    font: 700 20px 'Fredoka', system-ui, sans-serif; color: #2a0f2f;
+    background: linear-gradient(180deg, #ffe08a, #ffb703);
+    border: none; border-radius: 999px; padding: 18px 34px; cursor: pointer;
+    box-shadow: 0 7px 0 #c77d02, 0 18px 40px rgba(255, 183, 3, .35);
+    transform: scale(var(--k));
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  .big-btn:active { box-shadow: 0 2px 0 #c77d02; translate: 0 5px; }
+  @keyframes pulse { 50% { transform: scale(calc(var(--k) * 1.06)); } }
+  .hint { display: block; margin-top: 22px; font-size: 13px; color: #b9a7e0; }
+
+  .hud { position: fixed; z-index: 6; opacity: 0; transition: opacity .5s; pointer-events: none; }
+  body.running .hud { opacity: 1; }
+  #counter {
+    top: max(14px, env(safe-area-inset-top)); left: 16px;
+    padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px;
+    background: rgba(20, 8, 45, .7); border: 1px solid rgba(255, 255, 255, .18);
+  }
+  #counter span { color: var(--gold); font-variant-numeric: tabular-nums; }
+  #mute {
+    top: max(14px, env(safe-area-inset-top)); right: 16px; pointer-events: auto;
+    width: 42px; height: 42px; border-radius: 50%; font-size: 18px; cursor: pointer;
+    background: rgba(20, 8, 45, .7); border: 1px solid rgba(255, 255, 255, .18); color: #fff;
+  }
+  #caption {
+    top: calc(max(14px, env(safe-area-inset-top)) + 58px); left: 50%;
+    transform: translate(-50%, -12px); opacity: 0; transition: opacity .4s, transform .4s;
+    font-family: 'Bungee', sans-serif; font-size: clamp(14px, 4.2vw, 24px);
+    white-space: nowrap; color: #fff;
+    text-shadow: 0 2px 0 #c2185b, 0 0 24px rgba(255, 77, 141, .7);
+  }
+  #caption.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .overlay {
+    position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; padding: 16px;
+    background: rgba(12, 5, 30, .55); opacity: 0; pointer-events: none; transition: opacity .8s;
+  }
+  .overlay.show { opacity: 1; pointer-events: auto; }
+  .overlay .card { background: rgba(28, 12, 60, .88); transform: scale(.9); transition: transform .6s cubic-bezier(.2, 1.6, .4, 1); }
+  .overlay.show .card { transform: scale(1); }
+  #yay { background: rgba(12, 5, 30, .25); }
+  h2 { font-size: clamp(22px, 6vw, 28px); line-height: 1.3; margin: 12px 0 10px; font-weight: 700; }
+  h2 .num { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ask { font-size: 19px; line-height: 1.45; color: #f3e9ff; }
+  .ask b { color: var(--gold); }
+  .btns { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 28px; }
+  .ghost-btn {
+    font: 500 16px 'Fredoka', system-ui, sans-serif; color: #fff; cursor: pointer; text-decoration: none;
+    background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 999px; padding: 12px 22px;
+  }
+  #no { transition: left .25s ease-out, top .25s ease-out, transform .25s, opacity .4s; white-space: nowrap; }
+  #no.fleeing { position: fixed; z-index: 9; margin: 0; }
+  #no.gone { opacity: 0; pointer-events: none; }
+  .yay-emoji { font-size: 56px; line-height: 1; }
+  .yay-title { font-family: 'Pacifico', cursive; font-weight: 400; font-size: clamp(40px, 12vw, 56px); color: var(--gold); margin: 8px 0 4px; }
+  .wa { background: #25d366; color: #06301a; font-weight: 700; border: none; }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="skyline" aria-hidden="true">
+    <svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice">
+      <path fill="#0d0620" d="M0 200V140H40V110H70V130H95V80H120V60H135V80H160V120H200V95H230V140H260V70H275V50H290V70H305V130H340V100H380V125H410V90H440V40H450V25H460V40H470V90H500V120H540V105H580V135H610V75H650V115H690V95H720V130H760V60H780V45H800V60H820V120H860V100H900V130H930V85H970V110H1010V70H1040V125H1080V95H1120V135H1160V105H1200V200Z"/>
+    </svg>
+  </div>
+
+  <canvas id="fx"></canvas>
+
+  <main id="intro">
+    <div class="card">
+      <div class="eyebrow">A very official request for</div>
+      <h1>Mansi Chawla</h1>
+      <p class="lede">Come to <b>Bengaluru</b> for New Year's 🎆</p>
+      <button class="big-btn" id="go">Make Utsav Request</button>
+      <span class="hint">🔊 Turn your sound on for the full effect</span>
+    </div>
+  </main>
+
+  <div class="hud" id="counter">🥺 Pleases sent: <span id="count">0</span></div>
+  <button class="hud" id="mute" aria-label="Mute">🔊</button>
+  <div class="hud" id="caption"></div>
+
+  <div class="overlay" id="finale">
+    <div class="card">
+      <div class="eyebrow">Dear Mansi Chawla,</div>
+      <h2>Utsav just sent you <span class="num" id="finalCount">0</span> pleases.</h2>
+      <p class="ask">So… will you come to <b>Bengaluru</b> for New Year's? 🥺</p>
+      <div class="btns" id="choice">
+        <button class="big-btn" id="yes">YES! 🎉</button>
+        <button class="ghost-btn" id="no">No</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="yay">
+    <div class="card">
+      <div class="yay-emoji">🎆</div>
+      <div class="yay-title">Yayyyy!</div>
+      <p class="ask">See you in <b>Namma Bengaluru</b>, Mansi!<br>Let's ring in 2027 together.</p>
+      <div class="btns">
+        <a class="ghost-btn wa" id="wa" target="_blank" rel="noopener">Tell Utsav on WhatsApp 💬</a>
+        <button class="ghost-btn" id="replay">Watch the pleases again ↺</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.random() * a.length | 0];
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const ease = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+  const smooth = (a, b, t) => { t = clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+  const canvas = $('#fx'), ctx = canvas.getContext('2d');
+  const countEl = $('#count'), captionEl = $('#caption');
+  const finaleEl = $('#finale'), yayEl = $('#yay');
+  const yesBtn = $('#yes'), noBtn = $('#no'), choiceEl = $('#choice');
+
+  $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(
+    "Okay okay Utsav, I'm coming to Bengaluru for New Year's! 🎉 You can stop saying please now 😂");
+
+  // ---------- Words & styles ----------
+  const FONTS = [
+    { f: "'Fredoka', sans-serif", w: 700 },
+    { f: "'Pacifico', cursive", w: 400 },
+    { f: "'Bungee', sans-serif", w: 400 },
+    { f: "'Caveat', cursive", w: 700 },
+  ];
+  const WORDS = [
+    ['Please', 30], ['PLEASE', 14], ['please', 12], ['pleaseeee', 6], ['PLEASE!!!', 6],
+    ['pls 🥺', 5], ['Please 🙏', 5], ['pretty please', 4], ['PLEASEEE', 4],
+    ['कृपया', 3], ['ದಯವಿಟ್ಟು', 3],
+  ];
+  const WSUM = WORDS.reduce((s, w) => s + w[1], 0);
+  const pickWord = () => {
+    let r = Math.random() * WSUM;
+    for (const [w, n] of WORDS) if ((r -= n) < 0) return w;
+    return 'Please';
+  };
+  const COLORS = ['#ffffff', '#ffd166', '#ff6b9d', '#06d6a0', '#4cc9f0', '#f72585', '#b8f2e6', '#ffadad', '#cdb4db', '#fca311'];
+  const HOT = ['#fff4c2', '#ffd23f', '#ff9a1f', '#ff5a1f', '#d62828'];
+  const FW_WORDS = ['YAY', '🎉', '2027', 'BLR', '💛', 'YES!', '✨', 'Mansi!'];
+  const SIZES = [14, 16, 18, 22, 26, 32, 40, 52, 68];
+
+  // ---------- Canvas, layers, pile ----------
+  let W = 0, H = 0, DPR = 1, area = 1, sizeK = 1, MAX = 1500;
+  const COL = 6;
+  let heights = new Float32Array(1);
+  const back = document.createElement('canvas'), bctx = back.getContext('2d');
+  const front = document.createElement('canvas'), fctx = front.getContext('2d');
+  const cache = new Map();
+
+  function resize() {
+    const oldH = H, oldDPR = DPR;
+    W = innerWidth; H = innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    for (const c of [back, front]) {
+      let copy = null;
+      if (c.width) { copy = document.createElement('canvas'); copy.width = c.width; copy.height = c.height; copy.getContext('2d').drawImage(c, 0, 0); }
+      c.width = canvas.width; c.height = canvas.height;
+      if (copy) {
+        const k = DPR / oldDPR;
+        c.getContext('2d').drawImage(copy, 0, canvas.height - copy.height * k, copy.width * k, copy.height * k);
+      }
+    }
+    const nh = new Float32Array(Math.ceil(W / COL) + 2);
+    nh.set(heights.subarray(0, Math.min(heights.length, nh.length)));
+    heights = nh;
+    if (DPR !== oldDPR) cache.clear();
+    area = clamp(W * H / (1280 * 800), 0.5, 1.4);
+    sizeK = clamp(Math.min(W, H * 1.3) / 900, 0.7, 1.15);
+    MAX = Math.round(500 + 1300 * area);
+    if (volcano.on) layoutVolcano();
+    void oldH;
+  }
+
+  function sprite(text, font, size, color, glow) {
+    const key = text + '|' + font.f + '|' + size + '|' + color + '|' + (glow || '');
+    let s = cache.get(key);
+    if (s) return s;
+    if (cache.size > 4000) cache.clear();
+    const c = document.createElement('canvas'), g = c.getContext('2d');
+    const px = size * DPR, f = `${font.w} ${px}px ${font.f}`;
+    g.font = f;
+    const tw = g.measureText(text).width;
+    const pad = Math.ceil(px * (glow ? 0.55 : 0.2) + 2);
+    c.width = Math.ceil(tw + pad * 2); c.height = Math.ceil(px * 1.45 + pad * 2);
+    g.font = f; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    const cx = c.width / 2, cy = c.height / 2;
+    if (glow) { g.shadowColor = glow; g.shadowBlur = px * 0.45; }
+    g.lineWidth = Math.max(2, px * 0.13);
+    g.strokeStyle = glow ? 'rgba(90,10,0,.6)' : 'rgba(25,10,50,.55)';
+    g.strokeText(text, cx, cy);
+    g.shadowBlur = 0; g.fillStyle = color; g.fillText(text, cx, cy);
+    s = { c, w: c.width / DPR, h: c.height / DPR, tw: tw / DPR, th: size };
+    cache.set(key, s);
+    return s;
+  }
+
+  // ---------- Particles ----------
+  const parts = [], bombs = [], fireballs = [], waves = [];
+  let sent = 0, shake = 0, flash = 0, shX = 0, shY = 0, wind = 0;
+  let plane = null;
+
+  const sizeBucket = s => Math.max(12, Math.round(s * sizeK / 2) * 2);
+  const randSize = (bias = 1.8) => SIZES[Math.floor(Math.pow(Math.random(), bias) * SIZES.length)];
+
+  function setSprite(p) {
+    if (p.heat >= 0) {
+      const b = Math.min(4, Math.floor((1 - clamp(p.heat, 0, 1)) * 5));
+      if (b === p.hb && p.sp) return;
+      p.hb = b; p.color = HOT[b];
+      p.sp = sprite(p.text, p.font, p.size, HOT[b], b < 4 ? HOT[b] : null);
+    } else {
+      p.sp = sprite(p.text, p.font, p.size, p.color, p.glow);
+    }
+  }
+
+  function spawnWord(o) {
+    const p = {
+      kind: o.kind || 'fall', x: o.x, y: o.y, vx: o.vx || 0, vy: o.vy || 0,
+      rot: o.rot ?? rand(-0.5, 0.5), vr: o.vr ?? rand(-1.5, 1.5),
+      g: o.g ?? rand(250, 450), drag: o.drag ?? 0.9,
+      a: 1, age: 0, life: o.life ?? Infinity,
+      text: o.text || pickWord(), font: o.font || pick(FONTS), size: sizeBucket(o.size || randSize()),
+      color: o.color || pick(COLORS), glow: o.glow || null, heat: o.heat ?? -1, cool: o.cool ?? 0.4,
+      hb: -1, slides: 0, sp: null,
+    };
+    setSprite(p);
+    parts.push(p);
+    if (o.count !== false) sent++;
+    return p;
+  }
+
+  function spawnFall() {
+    const big = show.t > 2.5 && show.t < 8.5 && Math.random() < 0.006;
+    spawnWord({
+      kind: 'fall', x: rand(-20, W + 20), y: -rand(30, 140),
+      vx: rand(-30, 30), vy: rand(60, 220),
+      size: big ? 96 : randSize(1.7), text: big ? 'PLEASE' : undefined,
+    });
+  }
+
+  function smoke(x, y, o = {}) {
+    parts.push({
+      kind: 'smoke', x, y, vx: o.vx ?? rand(-15, 15), vy: o.vy ?? rand(-40, -15),
+      r: o.r ?? rand(6, 12), gr: o.gr ?? rand(10, 25), age: 0, life: o.life ?? rand(1, 1.8),
+      col: o.col || '210,200,225', alpha: o.alpha ?? 0.35,
+    });
+  }
+
+  function ember(x, y) {
+    parts.push({ kind: 'ember', x, y, vx: rand(-60, 60), vy: rand(-220, -60), age: 0, life: rand(0.8, 1.8), r: rand(1.2, 2.8) });
+  }
+
+  // ---------- Pile ----------
+  // How high (fraction of screen) the pile may grow, so each act keeps sky to play in
+  const pileCap = () => show.t < 8.5 ? 0.36 : show.t < 20 ? 0.48 : 0.72;
+  const colAt = x => clamp(Math.floor(x / COL), 0, heights.length - 1);
+  function surfaceY(x) {
+    let h = heights[colAt(x)];
+    if (volcano.on) { const v = volcanoH(x); if (v > h) h = v; }
+    return H - h;
+  }
+
+  function drawSprite(c, p, ox, oy) {
+    const cs = Math.cos(p.rot) * DPR, sn = Math.sin(p.rot) * DPR;
+    c.setTransform(cs, sn, -sn, cs, (p.x + ox) * DPR, (p.y + oy) * DPR);
+    c.globalAlpha = p.a;
+    c.drawImage(p.sp.c, -p.sp.w / 2, -p.sp.h / 2, p.sp.w, p.sp.h);
+  }
+
+  // Returns true if the particle came to rest (and was baked into the pile)
+  function land(p) {
+    const half = p.sp.tw * 0.5, th = p.sp.th;
+    if (p.slides < 5) {
+      const sc = surfaceY(p.x), dl = surfaceY(p.x - half) - sc, dr = surfaceY(p.x + half) - sc;
+      if (Math.max(dl, dr) > th * 0.8) {
+        const dir = dl > dr ? -1 : 1;
+        p.x += dir * half * 0.6; p.vx = dir * Math.abs(p.vx) * 0.3; p.vy *= 0.2; p.slides++;
+        return false;
+      }
+    }
+    const sy = surfaceY(p.x), base = H - sy, capH = H * pileCap();
+    if (base > capH) { p.kind = 'fade'; p.vy = 0; p.vx = 0; return false; }
+    p.rot = ((p.rot + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    p.rot *= 0.3;
+    p.y = sy - th * 0.3;
+    p.a = 1;
+    drawSprite(volcano.on ? fctx : bctx, p, 0, 0);
+    const inc = th * 0.16 * Math.max(0.06, 1 - base / capH);
+    const top = base + inc;
+    for (let c = colAt(p.x - half * 0.9), e = colAt(p.x + half * 0.9); c <= e; c++) if (heights[c] < top) heights[c] = top;
+    return true;
+  }
+
+  // ---------- Explosions ----------
+  function explode(x, y, power = 1) {
+    S.boom(power);
+    shake = Math.max(shake, 14 * power);
+    flash = Math.max(flash, 0.35 * power);
+    fireballs.push({ x, y, r: 0, max: rand(70, 110) * power * sizeK, age: 0, life: 0.5 });
+    waves.push({ x, y, r: 10, v: 900 * power, a: 0.9 });
+    const n = Math.round(clamp(70 * Math.sqrt(area), 40, 90) * power);
+    for (let i = 0; i < n; i++) {
+      const ang = rand(0, Math.PI * 2), sp = rand(200, 850) * power * (0.6 + sizeK * 0.4);
+      const hot = Math.random() < 0.55;
+      spawnWord({
+        kind: 'spark', x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 150,
+        g: 900, drag: 1.3, vr: rand(-6, 6), size: randSize(1.5),
+        heat: hot ? 1 : -1, cool: 0.7,
+        text: Math.random() < 0.05 ? 'PLEASE!!!' : undefined,
+      });
+    }
+    for (let i = 0; i < 6; i++) smoke(x + rand(-20, 20), y + rand(-20, 20), { r: rand(15, 30), gr: rand(40, 70), col: '90,80,100', alpha: 0.45, life: rand(1, 1.6) });
+  }
+
+  function burstAt(x, y) {
+    S.blip(true);
+    for (let i = 0; i < 18; i++) {
+      const ang = rand(0, Math.PI * 2), sp = rand(150, 500);
+      spawnWord({ kind: 'spark', x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 120, g: 800, drag: 1.2, size: randSize(2) });
+    }
+  }
+
+  // ---------- Plane & bombs ----------
+  function launchPlane(dir) {
+    const s = clamp(W / 900, 0.6, 1.1);
+    const speed = (W + 760 * s) / (dir > 0 ? 5.5 : 4.8);
+    plane = {
+      dir, s, speed, prop: 0, t: 0,
+      x: dir > 0 ? -100 * s : W + 100 * s,
+      y0: Math.max(120, H * (dir > 0 ? 0.17 : 0.22)), y: 0,
+      bombT: 0.3, interval: dir > 0 ? 0.42 : 0.28, puffT: 0,
+      banner: dir > 0 ? 'PLEASE AIRLINES ✈ non-stop to BLR' : 'MANSI → BENGALURU. PLEASE!!!',
+      drone: S.drone(),
+    };
+  }
+
+  function dropBomb() {
+    const p = plane, s = p.s;
+    const targetY = Math.min(rand(H * 0.32, H * 0.72), surfaceY(p.x) - 10);
+    const vy0 = 40, d = Math.max(40, targetY - p.y), a = 700;
+    S.whistle(clamp((-vy0 + Math.sqrt(vy0 * vy0 + 2 * a * d)) / a, 0.3, 2.2));
+    bombs.push({ x: p.x, y: p.y + 14 * s, vx: p.dir * p.speed * 0.55, vy: vy0, targetY, s });
+  }
+
+  function updatePlane(dt) {
+    const p = plane;
+    p.t += dt; p.prop += dt * 50;
+    p.x += p.dir * p.speed * dt;
+    p.y = p.y0 + Math.sin(p.t * 2.6) * 7;
+    p.drone && p.drone.pan((p.x / W) * 2 - 1);
+    p.bombT -= dt;
+    if (p.bombT <= 0 && p.x > W * 0.08 && p.x < W * 0.92) { dropBomb(); p.bombT = p.interval; }
+    p.puffT -= dt;
+    if (p.puffT <= 0) { p.puffT = 0.05; smoke(p.x - p.dir * 80 * p.s, p.y, { vx: -p.dir * 20, vy: rand(-10, 10), r: 4 * p.s, gr: 18, life: 0.9, alpha: 0.3 }); }
+    const off = 650 * p.s;
+    if ((p.dir > 0 && p.x > W + off) || (p.dir < 0 && p.x < -off)) { p.drone && p.drone.stop(); plane = null; }
+  }
+
+  // ---------- Volcano ----------
+  const volcano = { on: false, phase: '', t: 0, cx: 0, base: 0, top: 0, hmax: 0, rise: 0, glow: 0, lava: 0, streaks: [], burstT: 0, acc: 0, flowAcc: 0 };
+
+  function layoutVolcano() {
+    const v = volcano;
+    v.cx = W / 2;
+    v.hmax = Math.min(H * 0.5, 460);
+    v.base = Math.min(W * 0.46, v.hmax * 1.25);
+    v.top = v.base * 0.17;
+  }
+
+  function startVolcano() {
+    Object.assign(volcano, { on: true, phase: 'rise', t: 0, rise: 0, glow: 0, lava: 0, burstT: 0.5, acc: 0, flowAcc: 0 });
+    volcano.streaks = Array.from({ length: 6 }, (_, i) => ({ side: i % 2 ? 1 : -1, len: rand(0.5, 1), w: rand(0, 6), o: rand(0.2, 1) }));
+    layoutVolcano();
+    S.rumbleStart();
+    S.rumbleLevel(0.35, 0);
+  }
+
+  function volcanoH(x) {
+    const v = volcano, d = Math.abs(x - v.cx);
+    if (d >= v.base) return 0;
+    const hm = v.hmax * ease(v.rise);
+    if (d < v.top) { const q = d / v.top; return hm * (0.9 + 0.1 * q * q); }
+    const u = (d - v.top) / (v.base - v.top);
+    return hm * Math.pow(1 - u, 1.6);
+  }
+
+  function eruptOne(power = 1) {
+    const v = volcano, cy = H - volcanoH(v.cx) - 4;
+    const g = rand(700, 950), apex = rand(0.4, 1.0) * cy * power;
+    spawnWord({
+      kind: 'spark', x: v.cx + rand(-v.top * 0.6, v.top * 0.6), y: cy,
+      vx: rand(-1, 1) * W * rand(0.08, 0.32), vy: -Math.sqrt(2 * g * apex),
+      g, drag: 0.15, heat: 1, cool: 0.35, size: randSize(1.4), vr: rand(-3, 3),
+    });
+  }
+
+  function updateVolcano(dt) {
+    const v = volcano;
+    v.t += dt;
+    const craterY = () => H - volcanoH(v.cx);
+    if (v.phase === 'rise') {
+      v.rise = v.t / 2.4;
+      shake = Math.max(shake, 4);
+      if (v.t > 2.4) { v.phase = 'rumble'; v.t = 0; v.rise = 1; }
+    } else if (v.phase === 'rumble') {
+      shake = Math.max(shake, 2 + v.t * 3);
+      v.glow = v.t / 3;
+      S.rumbleLevel(0.35 + v.t * 0.25, 0.05 + v.t * 0.04);
+      if (Math.random() < dt * 14) smoke(v.cx + rand(-v.top, v.top), craterY(), { r: rand(12, 22), gr: rand(30, 60), vy: rand(-90, -50), col: '80,70,85', alpha: 0.5, life: rand(1.5, 2.5) });
+      if (Math.random() < dt * 3) spawnWord({ kind: 'float', x: v.cx + rand(-v.top, v.top), y: craterY(), vy: rand(-70, -40), vx: rand(-20, 20), g: 0, drag: 0, life: 2.2, color: '#a89bb5', size: 22 });
+      if (v.t > 3) {
+        v.phase = 'erupt'; v.t = 0;
+        caption('🌋 ERUPTION OF PLEASE 🌋');
+        S.boom(1.6); S.rumbleLevel(1, 0.35);
+        shake = 26; flash = 0.55;
+        for (let i = 0; i < 80 * Math.sqrt(area); i++) eruptOne(1.1);
+      }
+    } else if (v.phase === 'erupt') {
+      v.glow = 1; v.lava = Math.min(1, v.t / 2);
+      shake = Math.max(shake, 5);
+      v.acc += dt * 130 * area;
+      while (v.acc >= 1) { v.acc--; if (parts.length < MAX * 1.3) eruptOne(); }
+      v.flowAcc += dt * 7;
+      while (v.flowAcc >= 1) {
+        v.flowAcc--;
+        const p = spawnWord({ kind: 'flow', x: v.cx, y: craterY(), heat: 1, size: pick([16, 18, 22, 26]), g: 0 });
+        p.s = 0; p.sv = rand(0.12, 0.25); p.side = Math.random() < 0.5 ? -1 : 1; p.jit = rand(-8, 8);
+      }
+      if (Math.random() < dt * 30) ember(v.cx + rand(-v.top, v.top), craterY());
+      if (Math.random() < dt * 8) smoke(v.cx + rand(-v.top, v.top), craterY() - 20, { r: rand(15, 28), gr: rand(40, 70), vy: rand(-120, -70), col: '70,60,75', alpha: 0.5, life: rand(1.5, 2.5) });
+      v.burstT -= dt;
+      if (v.burstT <= 0) {
+        v.burstT = rand(0.6, 1.1);
+        S.boom(0.8); shake = Math.max(shake, 12);
+        for (let i = 0; i < 35 * Math.sqrt(area); i++) eruptOne(1.15);
+      }
+      if (v.t > 9) { v.phase = 'calm'; v.t = 0; S.rumbleStop(); }
+    } else if (v.phase === 'calm') {
+      v.glow = Math.max(0.3, 1 - v.t * 0.3);
+      if (Math.random() < dt * 6) ember(v.cx + rand(-v.top, v.top), craterY());
+    }
+  }
+
+  // ---------- Fireworks ----------
+  function rocket() {
+    const g = 500;
+    parts.push({ kind: 'rocket', x: rand(W * 0.1, W * 0.9), y: H + 10, vx: rand(-40, 40), vy: -Math.sqrt(2 * g * H * rand(0.45, 0.8)), g, age: 0 });
+    S.whistle(0.6, 0.025);
+  }
+  function fireworkBurst(x, y) {
+    S.pop();
+    const col = pick(COLORS), n = Math.round(22 * Math.sqrt(area)) + 8;
+    for (let i = 0; i < n; i++) {
+      const ang = (i / n) * Math.PI * 2 + rand(-0.1, 0.1), sp = rand(150, 380) * (0.6 + sizeK * 0.4);
+      spawnWord({
+        kind: 'fw', x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: 120, drag: 1.6,
+        life: rand(1.6, 2.3), text: pick(FW_WORDS), size: pick([16, 18, 22, 26]),
+        color: Math.random() < 0.7 ? col : pick(COLORS), glow: col, count: false, rot: 0, vr: rand(-1, 1),
+      });
+    }
+  }
+
+  // ---------- Update ----------
+  function update(dt) {
+    wind = Math.sin(show.t * 0.5) * 40;
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      let dead = false;
+      switch (p.kind) {
+        case 'fall': case 'spark': {
+          p.vy += p.g * dt;
+          const dk = 1 - p.drag * dt;
+          p.vx *= dk; p.vy *= dk;
+          if (p.kind === 'fall') p.vx += wind * dt;
+          p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+          if (p.heat >= 0) { p.heat = Math.max(0, p.heat - p.cool * dt); setSprite(p); }
+          if (p.x < -150 || p.x > W + 150 || p.y > H + 150) dead = true;
+          else if (p.vy > 0 && p.y + p.sp.th * 0.3 >= surfaceY(p.x)) dead = land(p);
+          break;
+        }
+        case 'fade':
+          p.a -= dt * 1.5; if (p.a <= 0) dead = true; break;
+        case 'float': case 'fw':
+          p.age += dt;
+          p.vy += p.g * dt;
+          p.vx *= 1 - p.drag * dt; p.vy *= 1 - p.drag * dt;
+          p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+          p.a = clamp(Math.min(p.age * 5, (p.life - p.age) / (p.life * 0.4)), 0, 1);
+          if (p.age >= p.life) dead = true;
+          break;
+        case 'flow': {
+          const v = volcano;
+          p.s += p.sv * dt;
+          if (p.s >= 1 || !v.on) { dead = true; break; }
+          p.x = v.cx + p.side * (v.top + p.s * (v.base - v.top)) + p.jit;
+          p.y = H - volcanoH(p.x) - p.sp.th * 0.2;
+          const k = v.hmax / (v.base - v.top) * 1.6 * Math.pow(1 - p.s, 0.6);
+          p.rot = p.side * Math.atan(k);
+          p.heat = 1 - p.s * 0.8; setSprite(p);
+          p.a = p.s > 0.8 ? (1 - p.s) / 0.2 : Math.min(1, p.s * 10);
+          break;
+        }
+        case 'smoke':
+          p.age += dt; p.x += (p.vx + wind * 0.3) * dt; p.y += p.vy * dt; p.r += p.gr * dt;
+          if (p.age >= p.life) dead = true; break;
+        case 'ember':
+          p.age += dt; p.vy += 60 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          if (p.age >= p.life) dead = true; break;
+        case 'rocket':
+          p.age += dt; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          if (Math.random() < 0.7) parts.push({ kind: 'ember', x: p.x, y: p.y, vx: rand(-20, 20), vy: rand(10, 50), age: 0, life: rand(0.3, 0.6), r: rand(1, 2) });
+          if (p.vy >= -30) { fireworkBurst(p.x, p.y); dead = true; }
+          break;
+      }
+      if (dead) { parts[i] = parts[parts.length - 1]; parts.pop(); }
+    }
+
+    for (let i = bombs.length - 1; i >= 0; i--) {
+      const b = bombs[i];
+      b.vy += 700 * dt; b.vx *= 1 - 0.3 * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.y >= b.targetY || b.y >= surfaceY(b.x) - 8) { explode(b.x, b.y, rand(0.85, 1.15)); bombs.splice(i, 1); }
+    }
+    for (let i = fireballs.length - 1; i >= 0; i--) {
+      const f = fireballs[i]; f.age += dt; f.r = f.max * ease(f.age / f.life);
+      if (f.age >= f.life) fireballs.splice(i, 1);
+    }
+    for (let i = waves.length - 1; i >= 0; i--) {
+      const w = waves[i]; w.r += w.v * dt; w.v *= 1 - 2.5 * dt; w.a -= dt * 1.6;
+      if (w.a <= 0) waves.splice(i, 1);
+    }
+    if (plane) updatePlane(dt);
+    if (volcano.on) updateVolcano(dt);
+
+    shake *= Math.pow(0.03, dt);
+    if (shake < 0.3) shake = 0;
+    flash = Math.max(0, flash - dt * 1.8);
+    shX = rand(-1, 1) * shake; shY = rand(-1, 1) * shake;
+  }
+
+  // ---------- Render ----------
+  function ellipse(x, y, rx, ry, r = 0) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, r, 0, Math.PI * 2); ctx.fill(); }
+
+  function drawVolcano() {
+    const v = volcano, hm = v.hmax * ease(v.rise);
+    if (hm < 1) return;
+    ctx.setTransform(DPR, 0, 0, DPR, shX * DPR, shY * DPR);
+    ctx.globalAlpha = 1;
+    const x0 = v.cx - v.base, x1 = v.cx + v.base, topY = H - hm;
+    ctx.beginPath(); ctx.moveTo(x0, H + 30);
+    for (let x = x0; x <= x1; x += 4) ctx.lineTo(x, H - volcanoH(x));
+    ctx.lineTo(x1, H + 30); ctx.closePath();
+    const gr = ctx.createLinearGradient(0, topY, 0, H);
+    gr.addColorStop(0, '#6b4430'); gr.addColorStop(0.5, '#4a2c1f'); gr.addColorStop(1, '#2b1810');
+    ctx.fillStyle = gr; ctx.fill();
+    ctx.save(); ctx.clip();
+    const sh = ctx.createLinearGradient(x0, 0, x1, 0);
+    sh.addColorStop(0, 'rgba(255,200,150,.10)'); sh.addColorStop(0.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.35)');
+    ctx.fillStyle = sh; ctx.fillRect(x0, topY - 10, x1 - x0, hm + 40);
+    ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 3;
+    for (let i = 1; i < 6; i++) {
+      const y = topY + hm * i / 6;
+      ctx.beginPath(); ctx.moveTo(x0, y);
+      for (let x = x0; x <= x1; x += 20) ctx.lineTo(x, y + Math.sin(x * 0.05 + i) * 4);
+      ctx.stroke();
+    }
+    if (v.lava > 0) {
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.shadowColor = '#ff7b00'; ctx.shadowBlur = 14;
+      for (const s of v.streaks) {
+        const len = v.lava * s.len;
+        ctx.beginPath();
+        for (let u = 0; u <= len; u += 0.02) {
+          const x = v.cx + s.side * (v.top * 0.85 * s.o + u * (v.base - v.top) * 0.95) + Math.sin(u * 10 + s.w) * 6;
+          const y = H - volcanoH(x) + 3;
+          u === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(255,90,31,.9)'; ctx.lineWidth = 7; ctx.stroke();
+        ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 2.5; ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+    }
+    ctx.restore();
+    const lipY = H - hm * 0.95;
+    ctx.fillStyle = '#1e0f08'; ellipse(v.cx, lipY, v.top * 0.95, Math.max(3, v.top * 0.18));
+    if (v.glow > 0) {
+      ctx.fillStyle = `rgba(255,140,40,${v.glow})`; ellipse(v.cx, lipY, v.top * 0.8, Math.max(2, v.top * 0.13));
+      ctx.globalCompositeOperation = 'lighter';
+      const r = v.top * 3.2;
+      const rg = ctx.createRadialGradient(v.cx, lipY, 0, v.cx, lipY, r);
+      rg.addColorStop(0, `rgba(255,170,60,${0.7 * v.glow})`); rg.addColorStop(1, 'rgba(255,60,0,0)');
+      ctx.fillStyle = rg; ctx.fillRect(v.cx - r, lipY - r, 2 * r, 2 * r);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+
+  function heart(x, y, s) {
+    ctx.beginPath();
+    ctx.moveTo(x, y + s * 0.35);
+    ctx.bezierCurveTo(x - s, y - s * 0.3, x - s * 0.45, y - s, x, y - s * 0.45);
+    ctx.bezierCurveTo(x + s * 0.45, y - s, x + s, y - s * 0.3, x, y + s * 0.35);
+    ctx.fill();
+  }
+
+  function drawPlane(p) {
+    const s = p.s;
+    // Banner (drawn unmirrored so the text reads correctly)
+    ctx.setTransform(DPR, 0, 0, DPR, shX * DPR, shY * DPR);
+    const tailX = p.x - p.dir * 84 * s, bw = 240 * s, bh = 34 * s, rope = 40 * s;
+    const bNear = tailX - p.dir * rope, bFar = bNear - p.dir * bw;
+    const bx0 = Math.min(bNear, bFar), by = p.y + 6 * s;
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(tailX, p.y); ctx.lineTo(bNear, by - bh / 2); ctx.moveTo(tailX, p.y); ctx.lineTo(bNear, by + bh / 2); ctx.stroke();
+    ctx.beginPath();
+    const N = 16, wave = i => Math.sin(p.t * 9 + i * 0.7 * -p.dir) * 3 * s * (Math.abs(bx0 + (i / N) * bw - bNear) / bw);
+    for (let i = 0; i <= N; i++) { const x = bx0 + (i / N) * bw; i ? ctx.lineTo(x, by - bh / 2 + wave(i)) : ctx.moveTo(x, by - bh / 2 + wave(i)); }
+    for (let i = N; i >= 0; i--) ctx.lineTo(bx0 + (i / N) * bw, by + bh / 2 + wave(i));
+    ctx.closePath();
+    ctx.fillStyle = '#fff6e9'; ctx.fill();
+    ctx.strokeStyle = '#ff4d8d'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#d6246e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `400 ${13 * s}px 'Bungee', sans-serif`;
+    const tw = ctx.measureText(p.banner).width, fit = Math.min(1, (bw - 16 * s) / tw);
+    ctx.save(); ctx.translate(bx0 + bw / 2, by + 1); ctx.scale(fit, 1); ctx.fillText(p.banner, 0, 0); ctx.restore();
+
+    // Plane body, drawn facing +x and mirrored for the return pass
+    ctx.setTransform(DPR * s * p.dir, 0, 0, DPR * s, (p.x + shX) * DPR, (p.y + shY) * DPR);
+    ctx.fillStyle = '#4f6b1e'; ellipse(-5, -6, 38, 7, -0.15);
+    ctx.fillStyle = '#5c7a24';
+    ctx.beginPath(); ctx.moveTo(-58, -8); ctx.lineTo(-88, -46); ctx.lineTo(-68, -46); ctx.lineTo(-38, -8); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#bde8ff'; ellipse(48, -16, 17, 12);
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ellipse(44, -21, 6, 3, -0.3);
+    const fg = ctx.createLinearGradient(0, -20, 0, 20);
+    fg.addColorStop(0, '#9cc243'); fg.addColorStop(1, '#5c7a24');
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.moveTo(-84, -6);
+    ctx.quadraticCurveTo(-60, -20, 0, -19); ctx.quadraticCurveTo(70, -19, 88, 0);
+    ctx.quadraticCurveTo(70, 18, 0, 18); ctx.quadraticCurveTo(-60, 18, -86, 4);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d9f2ff';
+    for (const wx of [-28, -10, 8]) ellipse(wx, -5, 4, 4);
+    ctx.fillStyle = '#ff4d8d'; heart(-52, 0, 10);
+    ctx.fillStyle = '#3e5414'; ctx.fillRect(-8, 14, 30, 4);
+    ctx.fillStyle = '#6d8f2a'; ellipse(2, 7, 42, 9, 0.12);
+    ctx.fillStyle = '#4f6b1e'; ellipse(-70, 2, 20, 5);
+    ctx.fillStyle = '#e63946'; ellipse(87, 0, 7, 7);
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ellipse(93, 0, 4, 32);
+    const pc = Math.cos(p.prop);
+    ctx.strokeStyle = '#2b2d42'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(93, -30 * pc); ctx.lineTo(93, 30 * pc); ctx.stroke();
+  }
+
+  function drawBomb(b) {
+    const ang = Math.atan2(b.vy, b.vx), cs = Math.cos(ang) * DPR * b.s, sn = Math.sin(ang) * DPR * b.s;
+    ctx.setTransform(cs, sn, -sn, cs, (b.x + shX) * DPR, (b.y + shY) * DPR);
+    ctx.fillStyle = '#ef476f';
+    ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(-20, -9); ctx.lineTo(-16, 0); ctx.lineTo(-20, 9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#2b2d42'; ellipse(0, 0, 14, 8);
+    ctx.fillStyle = '#ffd166'; ctx.fillRect(3, -7.5, 3, 15);
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ellipse(4, -4, 6, 2);
+  }
+
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(back, shX * DPR, shY * DPR);
+    if (volcano.on) drawVolcano();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.drawImage(front, shX * DPR, shY * DPR);
+
+    ctx.setTransform(DPR, 0, 0, DPR, shX * DPR, shY * DPR);
+    for (const p of parts) {
+      if (p.kind !== 'smoke') continue;
+      ctx.fillStyle = `rgba(${p.col},${p.alpha * (1 - p.age / p.life)})`;
+      ellipse(p.x, p.y, p.r, p.r);
+    }
+    for (const p of parts) {
+      if (p.sp) drawSprite(ctx, p, shX, shY);
+    }
+    ctx.globalAlpha = 1;
+    ctx.setTransform(DPR, 0, 0, DPR, shX * DPR, shY * DPR);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of parts) {
+      if (p.kind === 'ember') { ctx.fillStyle = `rgba(255,${150 + (Math.random() * 80 | 0)},60,${1 - p.age / p.life})`; ellipse(p.x, p.y, p.r, p.r); }
+      else if (p.kind === 'rocket') { ctx.fillStyle = '#fff3c4'; ellipse(p.x, p.y, 3, 3); }
+    }
+    for (const f of fireballs) {
+      const a = 1 - f.age / f.life;
+      const rg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+      rg.addColorStop(0, `rgba(255,250,210,${a})`); rg.addColorStop(0.4, `rgba(255,170,50,${a * 0.8})`); rg.addColorStop(1, 'rgba(255,60,0,0)');
+      ctx.fillStyle = rg; ellipse(f.x, f.y, f.r, f.r);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    for (const w of waves) {
+      ctx.strokeStyle = `rgba(255,240,220,${w.a * 0.7})`; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2); ctx.stroke();
+    }
+    for (const b of bombs) drawBomb(b);
+    if (plane) drawPlane(plane);
+    if (flash > 0) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = `rgba(255,250,235,${flash})`;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  // ---------- Sound (all synthesized, no files) ----------
+  const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+  const S = {
+    ac: null, out: null, nb: null, muted: false, lastBlip: 0, rum: null,
+    init() {
+      try {
+        if (this.ac) { this.ac.resume(); return; }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ac = this.ac = new AC();
+        this.out = ac.createGain(); this.out.gain.value = this.muted ? 0 : 0.8;
+        const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6;
+        this.out.connect(comp); comp.connect(ac.destination);
+        const len = ac.sampleRate * 2, b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        this.nb = b;
+      } catch (e) { this.ac = null; }
+    },
+    mute(m) { this.muted = m; if (this.ac) this.out.gain.setTargetAtTime(m ? 0 : 0.8, this.ac.currentTime, 0.05); },
+    env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); },
+    noise() { const s = this.ac.createBufferSource(); s.buffer = this.nb; s.loop = true; return s; },
+    tone(type, freq, t, peak, dec) {
+      const o = this.ac.createOscillator(), g = this.ac.createGain();
+      o.type = type; o.frequency.value = freq; this.env(g, t, 0.005, peak, dec);
+      o.connect(g); g.connect(this.out); o.start(t); o.stop(t + dec + 0.05);
+      return o;
+    },
+    blip(force) {
+      if (!this.ac) return;
+      const t = this.ac.currentTime;
+      if (!force && t - this.lastBlip < 0.07) return;
+      this.lastBlip = t;
+      this.tone('sine', pick(PENTA) * (Math.random() < 0.3 ? 2 : 1), t, 0.06, 0.18);
+    },
+    boom(power = 1) {
+      if (!this.ac) return;
+      const ac = this.ac, t = ac.currentTime;
+      const n = this.noise(), f = ac.createBiquadFilter(), g = ac.createGain();
+      f.type = 'lowpass'; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(60, t + 1.2 * power);
+      this.env(g, t, 0.01, 0.9 * Math.min(power, 1.5), 1.1 * power);
+      n.connect(f); f.connect(g); g.connect(this.out);
+      n.start(t, Math.random() * 1.5); n.stop(t + 1.6 * power);
+      const o = ac.createOscillator(), og = ac.createGain();
+      o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(30, t + 0.6);
+      this.env(og, t, 0.005, 0.9, 0.7);
+      o.connect(og); og.connect(this.out); o.start(t); o.stop(t + 0.9);
+    },
+    whistle(dur, vol = 0.05) {
+      if (!this.ac) return;
+      const ac = this.ac, t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(1700, t); o.frequency.exponentialRampToValueAtTime(450, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.1);
+      g.gain.setValueAtTime(vol, t + dur - 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(this.out); o.start(t); o.stop(t + dur + 0.05);
+    },
+    drone() {
+      if (!this.ac) return null;
+      const ac = this.ac, t = ac.currentTime;
+      const o1 = ac.createOscillator(), o2 = ac.createOscillator(), lfo = ac.createOscillator();
+      const f = ac.createBiquadFilter(), am = ac.createGain(), lg = ac.createGain(), g = ac.createGain();
+      const pan = ac.createStereoPanner ? ac.createStereoPanner() : null;
+      o1.type = o2.type = 'sawtooth'; o1.frequency.value = 82; o2.frequency.value = 86.5;
+      lfo.frequency.value = 18; lg.gain.value = 0.3; am.gain.value = 0.7;
+      f.type = 'lowpass'; f.frequency.value = 650;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.8);
+      o1.connect(f); o2.connect(f); f.connect(am); lfo.connect(lg); lg.connect(am.gain); am.connect(g);
+      if (pan) { g.connect(pan); pan.connect(this.out); } else g.connect(this.out);
+      [o1, o2, lfo].forEach(o => o.start(t));
+      return {
+        pan: v => pan && pan.pan.setTargetAtTime(clamp(v, -1, 1), ac.currentTime, 0.05),
+        stop: () => { const t = ac.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0.0001, t, 0.3); [o1, o2, lfo].forEach(o => o.stop(t + 1.5)); },
+      };
+    },
+    rumbleStart() {
+      if (!this.ac || this.rum) return;
+      const ac = this.ac;
+      const n = this.noise(), lp = ac.createBiquadFilter(), g = ac.createGain();
+      lp.type = 'lowpass'; lp.frequency.value = 140; g.gain.value = 0.0001;
+      n.connect(lp); lp.connect(g); g.connect(this.out);
+      const n2 = this.noise(), bp = ac.createBiquadFilter(), g2 = ac.createGain();
+      bp.type = 'bandpass'; bp.frequency.value = 500; bp.Q.value = 0.7; g2.gain.value = 0.0001;
+      n2.connect(bp); bp.connect(g2); g2.connect(this.out);
+      const sub = ac.createOscillator(), sg = ac.createGain();
+      sub.frequency.value = 38; sg.gain.value = 0.0001; sub.connect(sg); sg.connect(this.out);
+      n.start(); n2.start(0, 0.7); sub.start();
+      this.rum = { g, g2, sg, srcs: [n, n2, sub] };
+    },
+    rumbleLevel(l, hiss) {
+      if (!this.rum) return;
+      const t = this.ac.currentTime;
+      this.rum.g.gain.setTargetAtTime(l, t, 0.2);
+      this.rum.sg.gain.setTargetAtTime(l * 0.5, t, 0.2);
+      this.rum.g2.gain.setTargetAtTime(Math.max(0.0001, hiss), t, 0.2);
+    },
+    rumbleStop() {
+      if (!this.rum) return;
+      const t = this.ac.currentTime, r = this.rum;
+      [r.g, r.g2, r.sg].forEach(g => g.gain.setTargetAtTime(0.0001, t, 0.8));
+      r.srcs.forEach(s => s.stop(t + 4));
+      this.rum = null;
+    },
+    pop() {
+      if (!this.ac) return;
+      const ac = this.ac, t = ac.currentTime;
+      const n = this.noise(), bp = ac.createBiquadFilter(), g = ac.createGain();
+      bp.type = 'bandpass'; bp.frequency.value = 1800; this.env(g, t, 0.005, 0.5, 0.35);
+      n.connect(bp); bp.connect(g); g.connect(this.out); n.start(t, Math.random()); n.stop(t + 0.5);
+      for (let i = 0; i < 8; i++) {
+        const tt = t + 0.15 + Math.random() * 0.5, c = this.noise(), cg = ac.createGain(), hp = ac.createBiquadFilter();
+        hp.type = 'highpass'; hp.frequency.value = 3000; this.env(cg, tt, 0.002, 0.25, 0.04);
+        c.connect(hp); hp.connect(cg); cg.connect(this.out); c.start(tt, Math.random()); c.stop(tt + 0.08);
+      }
+    },
+    chime() {
+      if (!this.ac) return;
+      const t = this.ac.currentTime;
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => this.tone('triangle', f, t + i * 0.12, 0.12, 1.2));
+    },
+    fanfare() {
+      if (!this.ac) return;
+      const t = this.ac.currentTime;
+      [[523.25, 0], [659.25, 0.12], [783.99, 0.24], [1046.5, 0.36], [783.99, 0.6], [1046.5, 0.72]]
+        .forEach(([f, d]) => { this.tone('square', f, t + d, 0.06, 0.35); this.tone('triangle', f, t + d, 0.12, 0.6); });
+    },
+    boing() {
+      if (!this.ac) return;
+      const ac = this.ac, t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(660, t + 0.15);
+      this.env(g, t, 0.005, 0.15, 0.25); o.connect(g); g.connect(this.out); o.start(t); o.stop(t + 0.3);
+    },
+  };
+
+  // ---------- Director ----------
+  const show = { on: false, t: 0, i: 0, acc: 0, ending: false, yes: false, fwT: 0 };
+  const SCRIPT = [
+    [0.2, () => caption('Act I · A gentle request')],
+    [4.8, () => caption('…okay, a slightly less gentle request')],
+    [8.5, () => { caption('Act II · Air support incoming ✈️'); launchPlane(1); }],
+    [14.6, () => launchPlane(-1)],
+    [20.5, () => { caption('Act III · Things are getting serious 🌋'); startVolcano(); }],
+    [35.5, finale],
+  ];
+
+  let capTimer;
+  function caption(txt, dur = 3200) {
+    captionEl.textContent = txt;
+    captionEl.classList.add('show');
+    clearTimeout(capTimer);
+    capTimer = setTimeout(() => captionEl.classList.remove('show'), dur);
+  }
+
+  function avalancheRate(t) {
+    if (show.ending) return 0;
+    if (t < 8.5) return (12 + 300 * smooth(0, 6.5, t)) * area;
+    if (t < 20) return 18 * area;
+    return 6 * area;
+  }
+
+  function direct(dt) {
+    show.t += dt;
+    while (show.i < SCRIPT.length && show.t >= SCRIPT[show.i][0]) SCRIPT[show.i++][1]();
+    show.acc += avalancheRate(show.t) * dt;
+    while (show.acc >= 1) {
+      show.acc--;
+      if (parts.length < MAX) { spawnFall(); if (show.t < 8.5) S.blip(); }
+    }
+    if (show.yes) {
+      show.fwT -= dt;
+      if (show.fwT <= 0) { show.fwT = rand(0.35, 0.75); rocket(); }
+    }
+  }
+
+  function countUp(el, target) {
+    const t0 = performance.now(), dur = 1400;
+    const step = now => {
+      const k = ease((now - t0) / dur);
+      el.textContent = Math.round(target * k).toLocaleString('en-IN');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function finale() {
+    show.ending = true;
+    captionEl.classList.remove('show');
+    S.chime();
+    finaleEl.classList.add('show');
+    countUp($('#finalCount'), sent);
+  }
+
+  let last = 0, hudT = 0, looping = false;
+  function frame(now) {
+    const dt = Math.min(0.033, (now - last) / 1000 || 0.016);
+    last = now;
+    if (show.on) direct(dt);
+    update(dt);
+    render();
+    hudT -= dt;
+    if (hudT <= 0) { hudT = 0.1; countEl.textContent = sent.toLocaleString('en-IN'); }
+    requestAnimationFrame(frame);
+  }
+
+  async function start() {
+    S.init();
+    $('#intro').classList.add('gone');
+    document.body.classList.add('running');
+    const fontsReady = Promise.all(FONTS.map(f => document.fonts.load(`${f.w} 40px ${f.f}`)));
+    await Promise.race([fontsReady, new Promise(r => setTimeout(r, 1500))]).catch(() => {});
+    cache.clear();
+    Object.assign(show, { on: true, t: 0, i: 0, acc: 0, ending: false, yes: false, fwT: 0 });
+    if (!looping) { looping = true; last = performance.now(); requestAnimationFrame(frame); }
+  }
+
+  function reset() {
+    parts.length = bombs.length = fireballs.length = waves.length = 0;
+    if (plane && plane.drone) plane.drone.stop();
+    plane = null;
+    volcano.on = false;
+    S.rumbleStop();
+    heights.fill(0);
+    bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.clearRect(0, 0, back.width, back.height);
+    fctx.setTransform(1, 0, 0, 1, 0, 0); fctx.clearRect(0, 0, front.width, front.height);
+    sent = 0; shake = 0; flash = 0;
+    finaleEl.classList.remove('show'); yayEl.classList.remove('show');
+    dodges = 0;
+    noBtn.className = 'ghost-btn'; noBtn.removeAttribute('style'); noBtn.textContent = 'No';
+    choiceEl.appendChild(noBtn);
+    yesBtn.style.removeProperty('--k'); yesBtn.textContent = 'YES! 🎉';
+  }
+
+  // ---------- The "No" button that refuses to be pressed ----------
+  const NO_TXT = ['No', 'Are you sure?', 'Really sure?', 'Think again 🤔', 'Mansi pls', 'Pretty please?', '🥺🥺🥺', "Error: 'No' not found"];
+  let dodges = 0;
+  function dodge(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (noBtn.classList.contains('gone')) return;
+    if (dodges === 0) {
+      const r = noBtn.getBoundingClientRect();
+      document.body.appendChild(noBtn);
+      noBtn.classList.add('fleeing');
+      noBtn.style.left = r.left + 'px'; noBtn.style.top = r.top + 'px';
+      void noBtn.offsetWidth;
+    }
+    dodges++;
+    S.boing();
+    if (dodges >= NO_TXT.length) {
+      noBtn.classList.add('gone');
+      yesBtn.textContent = 'YES! (only option left) 🎉';
+      return;
+    }
+    noBtn.textContent = NO_TXT[dodges];
+    const bw = noBtn.offsetWidth, bh = noBtn.offsetHeight, yr = yesBtn.getBoundingClientRect();
+    let x, y, tries = 0;
+    do {
+      x = rand(16, Math.max(16, W - bw - 16)); y = rand(70, Math.max(70, H - bh - 16)); tries++;
+    } while (tries < 30 && Math.abs(x + bw / 2 - (yr.left + yr.width / 2)) < (bw + yr.width) / 2 + 10 && Math.abs(y + bh / 2 - (yr.top + yr.height / 2)) < (bh + yr.height) / 2 + 30);
+    noBtn.style.left = x + 'px'; noBtn.style.top = y + 'px';
+    noBtn.style.transform = `scale(${Math.max(0.55, 1 - dodges * 0.06)}) rotate(${rand(-12, 12)}deg)`;
+    yesBtn.style.setProperty('--k', 1 + Math.min(dodges, 8) * 0.07);
+  }
+  noBtn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(); });
+  noBtn.addEventListener('click', dodge);
+
+  // ---------- Wiring ----------
+  $('#go').addEventListener('click', start);
+  yesBtn.addEventListener('click', () => {
+    finaleEl.classList.remove('show');
+    noBtn.classList.add('gone');
+    yayEl.classList.add('show');
+    show.yes = true;
+    S.fanfare();
+    for (let i = 0; i < 5; i++) setTimeout(rocket, i * 160);
+  });
+  $('#replay').addEventListener('click', () => { reset(); start(); });
+  const muteBtn = $('#mute');
+  muteBtn.addEventListener('click', () => {
+    S.mute(!S.muted);
+    muteBtn.textContent = S.muted ? '🔇' : '🔊';
+    muteBtn.setAttribute('aria-label', S.muted ? 'Unmute' : 'Mute');
+  });
+  canvas.addEventListener('pointerdown', e => { if (show.on && !show.ending) burstAt(e.clientX, e.clientY); });
+  addEventListener('resize', resize);
+  resize();
+})();
+</script>
+</body>
+</html>
